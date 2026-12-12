@@ -14,9 +14,10 @@
   border-radius: 16px;
   background-color: alpha(@surface-container, 0.5);
   color: @on-surface;
+  backdrop-filter: blur(10px);
 }
 
-.control-center>viewport>box>box:last-child {
+.control-center > viewport > box > box:last-child {
   border-radius: 24px;
   border-bottom-left-radius: 16px;
   border-bottom-right-radius: 16px;
@@ -186,7 +187,7 @@
   color: white;
 }
 
-.widget-mpris-player .mpris-overlay>.horizontal:first-child {
+.widget-mpris-player .mpris-overlay > .horizontal:first-child {
   margin-bottom: 16px;
 }
 
