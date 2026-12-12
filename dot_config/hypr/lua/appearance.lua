@@ -47,11 +47,21 @@ hl.config({
       vibrancy = 1,
       popups   = true,
     },
+
+    motion_blur      = {
+      enabled = true,
+    },
+
+    wobble           = {
+      enabled = true,
+    },
+
   },
 
   animations = {
     enabled = true,
   },
+
 })
 
 -- Default curves and animations, see https://wiki.hypr.land/Configuring/Advanced-and-Cool/Animations/
@@ -85,7 +95,7 @@ hl.animation({ leaf = "zoomFactor", enabled = true, speed = 7, bezier = "quick" 
 -- See https://wiki.hypr.land/Configuring/Layouts/Dwindle-Layout/ for more
 hl.config({
   dwindle = {
-    preserve_split = true,     -- You probably want this
+    preserve_split = true, -- You probably want this
   },
 })
 
