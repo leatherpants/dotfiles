@@ -157,6 +157,13 @@ hl.layer_rule({
   -- blur = true,
 })
 
+-- swaync: slide from right side
+hl.layer_rule({
+  name      = "swaync-slide-from-right",
+  match     = { namespace = "^swaync-control-center$" },
+  animation = "slide right",
+})
+
 -- Workspace rules
 
 hl.workspace_rule({ workspace = "1", monitor = "DP-1", default = true })
