@@ -9,6 +9,7 @@ hl.monitor({
     scale    = "auto",
 })
 
+{{- if eq .chezmoi.hostname "amd-desktop" }}
 hl.monitor({
     output   = "DP-1",
     mode     = "preferred",
@@ -23,11 +24,13 @@ hl.monitor({
     scale    = "2",
     transform = 1, 
 })
+{{- end}}
 
+{{- if eq .chezmoi.hostname "p15s" }}
 hl.monitor({
-    output   = "DP-3",
+    output   = "eDP-1",
     mode     = "preferred",
-    position = "-1920x0",
+    position = "0x0",
     scale    = "2",
 })
-
+{{- end -}}

@@ -41,7 +41,11 @@ hl.config({
     },
 
     blur             = {
-      enabled  = true,
+    {{- if eq .chezmoi.hostname "p15s" }}
+      enabled  = false,
+    {{- else -}}
+      enabled  = true
+    {{- end }}
       size     = 8,
       passes   = 5,
       vibrancy = 1,
@@ -165,7 +169,7 @@ hl.layer_rule({
 })
 
 -- Workspace rules
-
+{{- if eq .chezmoi.hostname "amd-desktop" }}
 hl.workspace_rule({ workspace = "1", monitor = "DP-1", default = true })
 hl.workspace_rule({ workspace = "2", monitor = "DP-1" })
 hl.workspace_rule({ workspace = "3", monitor = "DP-1" })
@@ -176,3 +180,4 @@ hl.workspace_rule({ workspace = "7", monitor = "DP-2" })
 hl.workspace_rule({ workspace = "8", monitor = "DP-2" })
 hl.workspace_rule({ workspace = "9", monitor = "DP-2" })
 hl.workspace_rule({ workspace = "10", monitor = "DP-2" })
+{{- end -}}

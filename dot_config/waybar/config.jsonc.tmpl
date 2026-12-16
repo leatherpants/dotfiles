@@ -1,6 +1,13 @@
+{{- $mainOutput := "" -}}
+{{- if eq .chezmoi.hostname "amd-desktop" -}}
+  {{- $mainOutput = "DP-1" -}}
+{{- else if eq .chezmoi.hostname "p15s" -}}
+  {{- $mainOutput = "eDP-1" }}
+{{- end -}}
+
 [{
   "layer": "bottom",
-  "output": "DP-1",
+  "output": "{{ $mainOutput }}",
   "reload_style_on_change": true,
   "height": 30,
   "spacing": 4,
@@ -33,9 +40,10 @@
     // "custom/separator",
     // "custom/hyprsunset",
     "bluetooth",
-    "network",
+    // "network",
     // "custom/vpn",
     "pulseaudio",
+    "battery",
     "clock",
     "custom/power",
   ],
@@ -118,7 +126,7 @@
   },
 
   "memory": {
-    "format": " {used}Gib",
+    "format": " {used:0.1f}Gib",
   },
 
   "temperature": {
@@ -238,6 +246,25 @@
     "ignored-sinks": ["Easy Effects Sink"]
   },
 
+  "battery": {
+    "bat": "BAT0",
+    "interval": 60,
+    "states": {
+      "warning": 30,
+      "critical": 15
+    },
+    "events": {
+      "on-discharging-warning": "notify-send -u normal 'Low Battery'",
+      "on-discharging-critical": "notify-send -u critical 'Very Low Battery'",
+      "on-charging-100": "notify-send -u normal 'Battery Full!'",
+      "on-discharging": "notify-send -u normal 'Power Switch' Discharging",
+      "on-charging": "notify-send -u normal 'Power Switch' Charging'"
+    },
+    "format": "{capacity}% {icon} ",
+    "format-icons": ["", "", "", "", ""],
+    "max-length": 25
+  },
+
   "clock":{
     "interval": 60,
     "format": "{:%H:%M}",
@@ -262,7 +289,7 @@
 {
   "name": "portrait",
   "layer": "bottom",
-  "output": "!DP-1",
+  "output": "!{{ $mainOutput }}",
   "reload_style_on_change": true,
   "height": 30,
   "spacing": 4,
