@@ -89,8 +89,7 @@ done
 summary+="\nMatugen 配色方案: $NEW_MATUGEN_COLOR_SCHEME\n"
 summary+="当前模式: $current_mode\n\n"
 summary+="是否继续？"
-yad --question \
-    --text="$summary" \
+yad --text="$summary" \
     --width=400 --height=300
 
 if [ $? -ne 0 ]; then
