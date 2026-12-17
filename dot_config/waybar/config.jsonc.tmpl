@@ -1,4 +1,4 @@
-{{- $mainOutput := "" -}}
+{{- $mainOutput := "eDP-1" -}}
 {{- if eq .chezmoi.hostname "amd-desktop" -}}
   {{- $mainOutput = "DP-1" -}}
 {{- else if eq .chezmoi.hostname "p15s" -}}

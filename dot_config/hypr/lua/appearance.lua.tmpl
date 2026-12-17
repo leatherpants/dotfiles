@@ -41,10 +41,10 @@ hl.config({
     },
 
     blur             = {
-    {{- if eq .chezmoi.hostname "p15s" }}
-      enabled  = false,
+    {{- if eq .chezmoi.hostname "amd-desktop" }}
+      enabled  = true,
     {{- else -}}
-      enabled  = true
+      enabled  = false,
     {{- end }}
       size     = 8,
       passes   = 5,
