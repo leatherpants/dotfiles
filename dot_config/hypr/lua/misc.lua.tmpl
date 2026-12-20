@@ -5,9 +5,7 @@ local vars = require("lua.variables")
 -------------------
 
 hl.on("hyprland.start", function () 
-{{- if eq .chezmoi.hostname "p15s" }}
   hl.exec_cmd("uwsm app -- dex -a -s /etc/xdg/autostart/:~/.config/autostart/")
-{{- end }}
   hl.exec_cmd('hyprctl setcursor Bibata-Modern-Ice 24')
   hl.exec_cmd("xrdb -merge ~/.Xresources")
   hl.exec_cmd("uwsm app -- ".. vars.browser)
