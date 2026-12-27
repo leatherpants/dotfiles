@@ -114,9 +114,16 @@ hl.bind(mainMod .. " + Q", hl.dsp.window.close())
 hl.bind(mainMod .. " + V", hl.dsp.window.float({ action = "toggle" }))
 hl.bind(mainMod .. " + F", hl.dsp.window.fullscreen({ mode = "fullscreen", action = "toggle" }))
 hl.bind(mainMod .. " + P", hl.dsp.window.pseudo())
-hl.bind(mainMod .. " + bracketright", hl.dsp.layout("togglesplit")) -- dwindle only
+{{- if eq .chezmoi.hostname "p15s" }}
+hl.bind(mainMod .. " + U", hl.dsp.layout("swapcol l"))     -- scrolling only
+hl.bind(mainMod .. " + I", hl.dsp.layout("swapcol r"))     -- scrolling only
+hl.bind(mainMod .. " + bracketleft", hl.dsp.layout("colresize -conf"))    -- scrolling only
+hl.bind(mainMod .. " + bracketright", hl.dsp.layout("fit expand"))    -- scrolling only
+{{- else -}}
 hl.bind(mainMod .. " + bracketleft", hl.dsp.layout("swapsplit"))    -- dwindle only
+hl.bind(mainMod .. " + bracketright", hl.dsp.layout("togglesplit")) -- dwindle only
 hl.bind(mainMod .. " + SHIFT + M", hl.dsp.layout("movetoroot"))     -- dwindle only
+{{- end }}
 
 -- Move focus with mainMod + hjkl keys
 hl.bind(mainMod .. " + H", hl.dsp.focus({ direction = "left" }))
