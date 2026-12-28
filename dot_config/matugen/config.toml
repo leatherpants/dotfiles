@@ -38,7 +38,7 @@ output_path = '~/.config/starship.toml'
 [templates.fcitx5]
 input_path = './templates/fcitx5-colors.conf'
 output_path = '~/.local/share/fcitx5/themes/Material/theme.conf'
-post_hook = 'pkill fcitx; fcitx5-remote -r'
+post_hook = 'if pgrep -x fcitx5 > /dev/null; then pkill -USR1 -x fcitx5; fi'
 
 [templates.tmux]
 input_path = './templates/tmux-colors.conf'
